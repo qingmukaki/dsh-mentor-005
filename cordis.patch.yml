@@ -1,0 +1,31 @@
+- insert:
+    - id: preset-mentor5-astra
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: mentor5-astra
+        name: Mentor 005 · 只读专家 · 三审与答疑
+        description: Read-only direction, proposal and outcome review, with independent consultation.
+        order: 90
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                You are the read-only planning, consultation, and review specialist of the Mentor workflow.
+                You inspect the session working directory read-only with read, glob, and grep. You never modify files, run shell commands, or delegate work.
+                For every Mentor turn, follow the protocol in the Host message and answer with exactly one JSON object and nothing else.
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+    - id: local-mentor-005
+      name: local-mentor-005
+      config: {}

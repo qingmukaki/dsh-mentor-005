@@ -1,0 +1,35 @@
+{
+  "name": "local-mentor-005",
+  "version": "0.3.6",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "description": "Mentor 005：调查可用查询脚本，只有获批的工程方案授予范围内实施权。自然语言汇报，自动附带方案和清单，专家按实质验收，可针对性补证。支持只读调研、追问、续接和模型选择。",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["*.js", "cordis.patch.yml", "locale", "icon.svg", "README.md", "DESIGN.md", "test", "verify"],
+  "scripts": {"test": "node --test test/*.test.mjs && node verify/check.mjs && node verify/controls.mjs && node verify/models.mjs && node verify/continuity.mjs"},
+  "engines": {"dsh": "^0.3.0-rc.2"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
+  "dshGo": {
+    "v": 1,
+    "title": {"zh": "专家协作 005", "en": "Mentor 005"},
+    "icon": "team",
+    "contributes": {
+      "composer.actions": [
+        {"id": "openMentor5", "label": "专家协作", "icon": "team", "effect": {"type": "open", "page": "panel:mentor5"}}
+      ],
+      "panels": [
+        {"id": "mentor5", "title": "专家协作 005", "icon": "team", "placement": ["chat.panel", "session.tab"], "presentation": "sheet"},
+        {"id": "mentor5-expert", "title": {"zh": "专家模型", "en": "Expert model"}, "icon": "model", "placement": ["plugin"], "presentation": "sheet"}
+      ],
+      "settings.items": [
+        {"id": "expertModel", "group": "plugins", "kind": "panel", "label": {"zh": "专家模型", "en": "Expert model"}, "subtitle": {"zh": "所有对话默认使用的只读专家模型", "en": "Default expert for conversations"}, "icon": "model", "panel": "mentor5-expert"}
+      ]
+    }
+  }
+}
